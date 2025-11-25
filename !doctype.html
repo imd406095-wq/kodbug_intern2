@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Google — UI Clone (HTML + CSS)</title>
+
+  <!-- Google style font -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --muted: #70757a;
+      --search-border: #dfe1e5;
+      --shadow: 0 1px 6px rgba(32,33,36,0.28);
+      --accent: #4285f4;
+      --radius: 24px;
+      font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background: var(--bg);
+      color: #202124;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .page {
+      min-height:100%;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .topbar {
+      display:flex;
+      justify-content:flex-end;
+      padding:18px 24px;
+      gap:16px;
+      align-items:center;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    .topbar a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:4px;
+    }
+    .topbar a:hover { background: rgba(60,64,67,0.08); }
+
+    .main {
+      flex:1 0 auto;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:40px 16px;
+      gap:24px;
+    }
+
+    .logo {
+      font-size:96px;
+      font-weight:700;
+      user-select:none;
+      letter-spacing:-2px;
+      margin-top:12px;
+    }
+
+    .logo .g1 { color:#4285F4; }
+    .logo .g2 { color:#DB4437; }
+    .logo .g3 { color:#F4B400; }
+    .logo .g4 { color:#4285F4; }
+    .logo .g5 { color:#0F9D58; }
+    .logo .g6 { color:#DB4437; }
+
+    .search-wrap {
+      width:100%;
+      max-width:584px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-items:center;
+    }
+
+    .search {
+      width:100%;
+      display:flex;
+      align-items:center;
+      background:#fff;
+      border:1px solid var(--search-border);
+      box-shadow: var(--shadow);
+      border-radius:var(--radius);
+      padding:10px 14px;
+      transition: box-shadow .15s, border-color .15s;
+    }
+
+    .search:focus-within{
+      box-shadow: 0 4px 24px rgba(66,133,244,0.18);
+      border-color: rgba(66,133,244,0.6);
+    }
+
+    .icon-left, .mic{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:36px;
+      height:36px;
+      flex:0 0 36px;
+    }
+
+    .icon-left svg, .mic svg { width:20px; height:20px; opacity:.6; }
+
+    .search input {
+      flex:1;
+      border:0;
+      outline:0;
+      font-size:16px;
+      padding:8px 6px;
+      background:transparent;
+    }
+
+    .buttons {
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .btn {
+      font-size:14px;
+      padding:10px 16px;
+      border-radius:4px;
+      border:1px solid #f8f9fa;
+      background:linear-gradient(#f8f9fa,#fff);
+      cursor:pointer;
+    }
+    .btn:hover { box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+    .btn.primary {
+      background: linear-gradient(#f1f8ff,#e8f0fe);
+      border-color: rgba(66,133,244,0.6);
+      color: #1a73e8;
+      font-weight:500;
+    }
+
+    footer {
+      border-top:1px solid #f2f2f2;
+      padding:14px 24px;
+      display:flex;
+      justify-content:space-between;
+      font-size:14px;
+      color:var(--muted);
+    }
+    .footer-left, .footer-right {
+      display:flex; gap:12px; flex-wrap:wrap;
+    }
+
+    @media (max-width:480px){
+      .logo { font-size:64px; }
+      .search-wrap { max-width:92%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="topbar">
+      <a href="#">Gmail</a>
+      <a href="#">Images</a>
+      <a href="#" style="padding:6px 10px; border-radius:20px; background:#1a73e8; color:white; font-weight:500;">Sign in</a>
+    </div>
+
+    <main class="main">
+      <div class="logo">
+        <span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span>
+      </div>
+
+      <form class="search-wrap" onsubmit="return false;">
+        <div class="search">
+
+          <!-- left search icon -->
+          <div class="icon-left">
+            <svg viewBox="0 0 24 24">
+              <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L20 20.49 21.49 19l-5.99-5zM10 15a5 5 0 110-10 5 5 0 010 10z"/>
+            </svg>
+          </div>
+
+          <input id="q" name="q" type="text" placeholder="Search Google or type a URL" autocomplete="off" />
+
+          <!-- single microphone icon -->
+          <div class="mic">
+            <svg viewBox="0 0 24 24">
+              <path fill="currentColor" d="M12 14a3 3 0 003-3V6a3 3 0 10-6 0v5a3 3 0 003 3zM19 11a1 1 0 10-2 0 5 5 0 01-5 5 5 5 0 01-5-5 1 1 0 10-2 0 7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button class="btn primary">Google Search</button>
+          <button class="btn">I'm Feeling Lucky</button>
+        </div>
+      </form>
+    </main>
+
+    <footer>
+      <div class="footer-left">India</div>
+      <div class="footer-right">
+        <a href="#">Advertising</a>
+        <a href="#">Business</a>
+        <a href="#">About</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Settings</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
+
+
